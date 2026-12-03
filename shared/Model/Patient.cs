@@ -22,4 +22,15 @@ public class Patient {
     public override String ToString() {
         return navn + " " + cprnr;
     }
+    
+    public bool HarKorrektAntalCifre()
+    {
+        string kunCifre = new string(cprnr.Where(char.IsDigit).ToArray());
+
+        return kunCifre.Length == 10 &&
+               cprnr.All(c => char.IsDigit(c) || c == '-');
+    }
+    
+    
+    
 }

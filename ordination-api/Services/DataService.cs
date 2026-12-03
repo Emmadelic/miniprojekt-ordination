@@ -14,6 +14,12 @@ public class DataService
     public DataService(OrdinationContext db) {
         this.db = db;
     }
+    
+    public Patient? GetPatient(string cprnr)
+    {
+        return db.Patienter
+            .FirstOrDefault(patient => patient.cprnr == cprnr);
+    }
 
     /// <summary>
     /// Seeder noget nyt data i databasen, hvis det er nødvendigt.
