@@ -128,6 +128,11 @@ public class DataService
             .ToList();
     }
 
+    public Patient? FindPatientEfterCpr(string cpr)
+    {
+        return db.Patienter.FirstOrDefault(p => p.cprnr == cpr);
+    }
+
     public List<Patient> GetPatienter() {
         return db.Patienter.Include(p => p.ordinationer).ToList();
     }
@@ -137,6 +142,10 @@ public class DataService
     }
 
     public PN OpretPN(int patientId, int laegemiddelId, double antal, DateTime startDato, DateTime slutDato) {
+        if (slutDato.Date <= startDato.Date)
+        {
+            throw new ArgumentException("Slutdato skal være efter startdato.");
+        }
         Patient patient = db.Patienter.Find(patientId) ?? throw new ArgumentException("Patienten blev ikke fundet.");
 
         Laegemiddel laegemiddel = db.Laegemiddler.Find(laegemiddelId) ?? throw new ArgumentException("Lægemidlet blev ikke fundet.");
@@ -153,6 +162,10 @@ public class DataService
     public DagligFast OpretDagligFast(int patientId, int laegemiddelId, 
         double antalMorgen, double antalMiddag, double antalAften, double antalNat, 
         DateTime startDato, DateTime slutDato) {
+        if (slutDato.Date <= startDato.Date)
+        {
+            throw new ArgumentException("Slutdato skal være efter startdato.");
+        }
 
         Patient patient = db.Patienter.Find(patientId) ?? throw new ArgumentException("Patienten blev ikke fundet.");
 
@@ -167,6 +180,10 @@ public class DataService
     }
 
     public DagligSkæv OpretDagligSkaev(int patientId, int laegemiddelId, Dosis[] doser, DateTime startDato, DateTime slutDato) {
+        if (slutDato.Date <= startDato.Date)
+        {
+            throw new ArgumentException("Slutdato skal være efter startdato.");
+        }
         Patient patient = db.Patienter.Find(patientId) ?? throw new ArgumentException("Patienten blev ikke fundet.");
 
         Laegemiddel laegemiddel = db.Laegemiddler.Find(laegemiddelId) ?? throw new ArgumentException("Lægemidlet blev ikke fundet.");
