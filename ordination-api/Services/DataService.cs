@@ -159,9 +159,7 @@ public class DataService
         
     }
 
-    public DagligFast OpretDagligFast(int patientId, int laegemiddelId, 
-        double antalMorgen, double antalMiddag, double antalAften, double antalNat, 
-        DateTime startDato, DateTime slutDato) {
+    public DagligFast OpretDagligFast(int patientId, int laegemiddelId, double antalMorgen, double antalMiddag, double antalAften, double antalNat, DateTime startDato, DateTime slutDato) {
         if (slutDato.Date <= startDato.Date)
         {
             throw new ArgumentException("Slutdato skal være efter startdato.");
