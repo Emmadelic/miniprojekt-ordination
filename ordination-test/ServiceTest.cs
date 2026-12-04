@@ -42,16 +42,14 @@ public class ServiceTest
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentNullException))]
-    public void TestAtKodenSmiderEnException()
+    [ExpectedException(typeof(ArgumentException))]
+    public void OpretPN_MedUkendtPatient_GiverFejl()
     {
-        // Herunder skal man så kalde noget kode,
-        // der smider en exception.
+        var medicin = service.GetLaegemidler().First();
+        var start = new DateTime(2024, 1, 23);
+        var slut = new DateTime(2024, 1, 26);
 
-        // Hvis koden _ikke_ smider en exception,
-        // så fejler testen.
-
-        Console.WriteLine("Her kommer der ikke en exception. Testen fejler.");
+        service.OpretPN(-1, medicin.LaegemiddelId, 1, start, slut);
     }
 
     [TestMethod]
