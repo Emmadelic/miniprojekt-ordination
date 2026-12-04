@@ -42,43 +42,46 @@ public class ServiceTest
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentNullException))]
-    public void TestAtKodenSmiderEnException()
+    [ExpectedException(typeof(ArgumentException))]
+    public void OpretPN_TestAtKodenSmiderEnException()
     {
-        // Herunder skal man så kalde noget kode,
-        // der smider en exception.
+        var medicin = service.GetLaegemidler().First();
+        var start = new DateTime(2024, 1, 23);
+        var slut = new DateTime(2024, 1, 26);
 
-        // Hvis koden _ikke_ smider en exception,
-        // så fejler testen.
-
-        Console.WriteLine("Her kommer der ikke en exception. Testen fejler.");
+        service.OpretPN(-1, medicin.LaegemiddelId, 1, start, slut);
     }
 
-    [TestMethod]
-    public void TC4_GyldigtCpr_FinderJaneJensen()
+    [TestMethod] //TC4
+    public void GyldigtCpr_FinderJaneJensen()
     {
         var patient = service.FindPatientEfterCpr("121256-0512");
 
         Assert.AreEqual("Jane Jensen", patient?.navn);
     }
 
-    [TestMethod]
-    public void TC5_BeregnerAnbefaletDosis()
+    [TestMethod] //TC5
+    public void BeregnerAnbefaletDosis()
     {
-        var patient = service.GetPatienter()
-            .Single(p => p.navn == "Jane Jensen");
-
+        var patienter = service.GetPatienter();
         var medicin = service.GetLaegemidler()
             .Single(m => m.navn == "Acetylsalicylsyre");
 
-        double dosis = service.GetAnbefaletDosisPerDøgn(
-            patient.PatientId, medicin.LaegemiddelId);
+        var let = patienter.Single(p => p.navn == "Sofie Nielsen");
+        var normal = patienter.Single(p => p.navn == "Jane Jensen");
+        var tung = patienter.Single(p => p.navn == "Sara Kristensen");
 
-        Assert.AreEqual(9.51, dosis, 0.001);
+        var letDosis = service.GetAnbefaletDosisPerDøgn(let.PatientId, medicin.LaegemiddelId);
+        var normalDosis = service.GetAnbefaletDosisPerDøgn(normal.PatientId, medicin.LaegemiddelId);
+        var tungDosis = service.GetAnbefaletDosisPerDøgn(tung.PatientId, medicin.LaegemiddelId);
+
+        Assert.AreEqual(2.0, letDosis, 0.001);
+        Assert.AreEqual(9.51, normalDosis, 0.001);
+        Assert.AreEqual(20.8, tungDosis, 0.001);
     }
 
-    [TestMethod]
-    public void TC6_SlutdatoFoerStartdato_Afvises()
+    [TestMethod] //TC6
+    public void SlutdatoFoerStartdato_Afvises()
     {
         var patient = service.GetPatienter().First();
         var medicin = service.GetLaegemidler().First();
@@ -90,8 +93,8 @@ public class ServiceTest
             service.OpretPN(patient.PatientId, medicin.LaegemiddelId, 1, startDato, slutDato));
     }
 
-    [TestMethod]
-    public void TC7_SammeStartOgSlutdato_Afvises()
+    [TestMethod] //TC7
+    public void SammeStartOgSlutdato_Afvises()
     {
         var patient = service.GetPatienter().First();
         var medicin = service.GetLaegemidler().First();
@@ -102,8 +105,8 @@ public class ServiceTest
                 1, dato, dato));
     }
 
-    [TestMethod]
-    public void TC8_GyldigeDatoer_OpretterPN()
+    [TestMethod] //TC8
+    public void GyldigeDatoer_OpretterPN()
     {
         var patient = service.GetPatienter().First();
         var medicin = service.GetLaegemidler().First();
