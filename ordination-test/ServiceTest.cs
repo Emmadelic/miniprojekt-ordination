@@ -81,7 +81,7 @@ public class ServiceTest
     }
 
     [TestMethod] //TC6
-    public void SlutdatoFoerStartdato_Afvises()
+    public void SlutdatoFørStartdatoAfvises()
     {
         var patient = service.GetPatienter().First();
         var medicin = service.GetLaegemidler().First();
@@ -94,7 +94,7 @@ public class ServiceTest
     }
 
     [TestMethod] //TC7
-    public void SammeStartOgSlutdato_Afvises()
+    public void SammeStartOgSlutdatoAfvises()
     {
         var patient = service.GetPatienter().First();
         var medicin = service.GetLaegemidler().First();
@@ -106,7 +106,7 @@ public class ServiceTest
     }
 
     [TestMethod] //TC8
-    public void GyldigeDatoer_OpretterPN()
+    public void GyldigeDatoerOpretterPN()
     {
         var patient = service.GetPatienter().First();
         var medicin = service.GetLaegemidler().First();

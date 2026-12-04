@@ -6,8 +6,8 @@ namespace ordination_test;
 public class OrdinationTest
 {
     // Ordination
-    [TestMethod]
-    public void TC9_AntalDage_GiverTreDage()
+    [TestMethod] //TC9
+    public void AntalDageGiverTreDage()
     {
         var medicin = new Laegemiddel("Testmedicin", 0.1, 0.15, 0.16, "Styk");
         var start = new DateTime(2024, 1, 23);
@@ -19,8 +19,8 @@ public class OrdinationTest
     }
 
     // DagligFast
-    [TestMethod]
-    public void TC10_DoegnDosis_GiverFireEnheder()
+    [TestMethod] //TC10
+    public void DøgnDosisGiverFireEnheder()
     {
         var medicin = new Laegemiddel("Testmedicin", 0.1, 0.15, 0.16, "Styk");
         var start = new DateTime(2024, 1, 23);
@@ -32,8 +32,8 @@ public class OrdinationTest
     }
 
     // DagligSkaev
-    [TestMethod]
-    public void TC11_DoegnDosis_GiverTreEnheder()
+    [TestMethod] //TC11
+    public void DøgnDosisGiverTreEnheder()
     {
         var medicin = new Laegemiddel("Testmedicin", 0.1, 0.15, 0.16, "Styk");
         var start = new DateTime(2024, 1, 23);
@@ -47,8 +47,8 @@ public class OrdinationTest
     }
 
     // PN
-    [TestMethod]
-    public void TC12_DoegnDosis_GiverToEnheder()
+    [TestMethod] //TC12
+    public void DøgnDosisGiverToEnheder()
     {
         var medicin = new Laegemiddel("Testmedicin", 0.1, 0.15, 0.16, "Styk");
         var start = new DateTime(2024, 1, 23);
