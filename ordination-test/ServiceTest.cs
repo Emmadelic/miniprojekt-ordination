@@ -43,7 +43,7 @@ public class ServiceTest
 
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
-    public void OpretPN_MedUkendtPatient_GiverFejl()
+    public void OpretPN_TestAtKodenSmiderEnException()
     {
         var medicin = service.GetLaegemidler().First();
         var start = new DateTime(2024, 1, 23);
@@ -63,16 +63,21 @@ public class ServiceTest
     [TestMethod]
     public void TC5_BeregnerAnbefaletDosis()
     {
-        var patient = service.GetPatienter()
-            .Single(p => p.navn == "Jane Jensen");
-
+        var patienter = service.GetPatienter();
         var medicin = service.GetLaegemidler()
             .Single(m => m.navn == "Acetylsalicylsyre");
 
-        double dosis = service.GetAnbefaletDosisPerDøgn(
-            patient.PatientId, medicin.LaegemiddelId);
+        var let = patienter.Single(p => p.navn == "Sofie Nielsen");
+        var normal = patienter.Single(p => p.navn == "Jane Jensen");
+        var tung = patienter.Single(p => p.navn == "Sara Kristensen");
 
-        Assert.AreEqual(9.51, dosis, 0.001);
+        var letDosis = service.GetAnbefaletDosisPerDøgn(let.PatientId, medicin.LaegemiddelId);
+        var normalDosis = service.GetAnbefaletDosisPerDøgn(normal.PatientId, medicin.LaegemiddelId);
+        var tungDosis = service.GetAnbefaletDosisPerDøgn(tung.PatientId, medicin.LaegemiddelId);
+
+        Assert.AreEqual(2.0, letDosis, 0.001);
+        Assert.AreEqual(9.51, normalDosis, 0.001);
+        Assert.AreEqual(20.8, tungDosis, 0.001);
     }
 
     [TestMethod]
